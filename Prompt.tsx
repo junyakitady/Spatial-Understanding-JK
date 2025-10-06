@@ -43,6 +43,11 @@ import {DetectTypes} from './Types';
 import {getSvgPathFromStroke, loadImage} from './utils';
 
 const ai = new GoogleGenAI({apiKey: process.env.API_KEY});
+//const ai = new GoogleGenAI({
+//  vertexai: true,
+//  project: "project_id",     // あなたのGCPプロジェクトIDに置き換えてください
+//  location: "global", // 例: 東京リージョン
+//});
 export function Prompt() {
   const [temperature, setTemperature] = useAtom(TemperatureAtom);
   const [, setBoundingBoxes2D] = useAtom(BoundingBoxes2DAtom);
@@ -278,9 +283,7 @@ export function Prompt() {
             }}
             disabled={isLoading}
             className="bg-[var(--input-color)] border border-[var(--border-color)] rounded-md p-1 text-sm normal-case font-mono">
-            <option value="gemini-robotics-er-1.5-preview">
-              gemini-robotics-er-1.5-preview
-            </option>
+            {/* <option value="gemini-robotics-er-1.5-preview">gemini-robotics-er-1.5-preview</option> */}
             <option value="gemini-2.5-flash">gemini-2.5-flash</option>
           </select>
         </div>
